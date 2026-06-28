@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CEOMEDIX – Your Career in Healthcare Starts Here</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+–teal:    #1a7f74;
+–teal-lt: #e8f5f3;
+–navy:    #0d2b3e;
+–coral:   #e8604c;
+–cream:   #faf9f6;
+–white:   #ffffff;
+–gray1:   #f2f4f6;
+–gray2:   #8c9aaa;
+–gray3:   #4a5568;
+–text:    #1c2b3a;
+–r:       12px;
+}
+
+html { scroll-behavior: smooth; }
+body { font-family: ‘Inter’, sans-serif; color: var(–text); background: var(–white); overflow-x: hidden; }
+
+/* ── NAV ── */
+nav {
+position: sticky; top: 0; z-index: 100;
+background: rgba(255,255,255,.96); backdrop-filter: blur(10px);
+border-bottom: 1px solid rgba(0,0,0,.07);
+display: flex; align-items: center; justify-content: space-between;
+padding: 0 5vw; height: 68px;
+}
+.nav-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+.nav-logo-icon {
+width: 38px; height: 38px; background: var(–teal); border-radius: 10px;
+display: flex; align-items: center; justify-content: center;
+}
+.nav-logo-icon svg { width: 22px; height: 22px; fill: #fff; }
+.nav-logo span { font-family: ‘Playfair Display’, serif; font-size: 1.3rem; font-weight: 700; color: var(–navy); }
+.nav-links { display: flex; gap: 2rem; list-style: none; }
+.nav-links a { text-decoration: none; color: var(–gray3); font-size: .9rem; font-weight: 500; transition: color .2s; }
+.nav-links a:hover { color: var(–teal); }
+.nav-cta {
+background: var(–teal); color: #fff; border: none; padding: .55rem 1.3rem;
+border-radius: 50px; font-size: .88rem; font-weight: 600; cursor: pointer; transition: background .2s;
+}
+.nav-cta:hover { background: var(–navy); }
+.hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+.hamburger span { display: block; width: 24px; height: 2px; background: var(–navy); border-radius: 2px; transition: .3s; }
+
+/* ── HERO ── */
+.hero {
+min-height: 92vh; background: linear-gradient(135deg, var(–navy) 0%, #1a4060 55%, #1a7f74 100%);
+display: grid; grid-template-columns: 1fr 1fr; align-items: center;
+padding: 5rem 5vw; gap: 3rem; position: relative; overflow: hidden;
+}
+.hero::before {
+content: ‘’; position: absolute; inset: 0;
+background: radial-gradient(ellipse at 70% 50%, rgba(26,127,116,.35) 0%, transparent 60%);
+}
+.hero-eyebrow {
+display: inline-flex; align-items: center; gap: 8px;
+background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.2);
+color: #a8d8d3; font-size: .78rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase;
+padding: .4rem 1rem; border-radius: 50px; margin-bottom: 1.5rem;
+}
+.hero-eyebrow .dot { width: 6px; height: 6px; background: #4ecdc4; border-radius: 50%; animation: pulse 2s infinite; }
+@keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.5;transform:scale(1.4)} }
+.hero-title {
+font-family: ‘Playfair Display’, serif; font-size: clamp(2.4rem, 4.5vw, 3.8rem);
+font-weight: 700; color: #fff; line-height: 1.15; margin-bottom: 1.4rem;
+}
+.hero-title em { font-style: normal; color: #4ecdc4; }
+.hero-sub { color: rgba(255,255,255,.7); font-size: 1.05rem; line-height: 1.7; margin-bottom: 2.5rem; max-width: 480px; }
+.hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+.btn-primary {
+background: var(–coral); color: #fff; border: none; padding: .8rem 2rem;
+border-radius: 50px; font-size: .95rem; font-weight: 600; cursor: pointer;
+transition: transform .2s, box-shadow .2s;
+}
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(232,96,76,.4); }
+.btn-outline {
+background: transparent; color: #fff; border: 2px solid rgba(255,255,255,.4);
+padding: .8rem 2rem; border-radius: 50px; font-size: .95rem; font-weight: 600;
+cursor: pointer; transition: border-color .2s, background .2s;
+}
+.btn-outline:hover { border-color: #fff; background: rgba(255,255,255,.1); }
+.hero-stats { display: flex; gap: 2rem; margin-top: 3rem; }
+.hero-stat strong { display: block; font-size: 1.6rem; font-weight: 700; color: #fff; }
+.hero-stat span { color: rgba(255,255,255,.55); font-size: .82rem; }
+.hero-visual { position: relative; z-index: 1; }
+.hero-card {
+background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.15);
+border-radius: 20px; backdrop-filter: blur(12px); padding: 1.8rem; color: #fff;
+}
+.hero-card-header { display: flex; align-items: center; gap: 12px; margin-bottom: 1.4rem; }
+.avatar-stack { display: flex; }
+.avatar {
+width: 38px; height: 38px; border-radius: 50%; border: 2.5px solid var(–navy);
+background: linear-gradient(135deg, #4ecdc4, #1a7f74); margin-left: -10px;
+display: flex; align-items: center; justify-content: center; font-size: .75rem; font-weight: 700; color: #fff;
+}
+.avatar:first-child { margin-left: 0; }
+.member-label { font-size: .85rem; }
+.member-label strong { display: block; font-weight: 600; }
+.member-label span { color: rgba(255,255,255,.6); font-size: .78rem; }
+.roles-list { display: flex; flex-direction: column; gap: .7rem; }
+.role-chip {
+display: flex; align-items: center; justify-content: space-between;
+background: rgba(255,255,255,.08); border-radius: 10px; padding: .7rem 1rem;
+font-size: .85rem;
+}
+.role-chip .badge {
+background: var(–teal); color: #fff; font-size: .7rem; font-weight: 600;
+padding: .25rem .6rem; border-radius: 50px;
+}
+.role-chip .badge.new { background: var(–coral); }
+.floating-pill {
+position: absolute; top: -20px; right: -10px;
+background: #fff; border-radius: 50px; padding: .6rem 1.2rem;
+box-shadow: 0 8px 28px rgba(0,0,0,.18); display: flex; align-items: center; gap: 8px;
+font-size: .82rem; font-weight: 600; color: var(–navy);
+}
+.floating-pill .icon { width: 24px; height: 24px; background: #e8f5f3; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+
+/* ── SECTION UTILS ── */
+section { padding: 6rem 5vw; }
+.section-eyebrow {
+display: inline-block; color: var(–teal); font-size: .78rem; font-weight: 700;
+letter-spacing: .12em; text-transform: uppercase; margin-bottom: .8rem;
+}
+.section-title {
+font-family: ‘Playfair Display’, serif; font-size: clamp(1.8rem, 3vw, 2.8rem);
+font-weight: 700; color: var(–navy); line-height: 1.2; margin-bottom: 1rem;
+}
+.section-sub { color: var(–gray2); font-size: 1rem; line-height: 1.7; max-width: 560px; }
+
+/* ── STATS BAND ── */
+.stats-band {
+background: var(–navy); padding: 3.5rem 5vw;
+display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; text-align: center;
+}
+.stat-item strong { display: block; font-family: ‘Playfair Display’, serif; font-size: 2.4rem; font-weight: 700; color: #fff; }
+.stat-item span { color: rgba(255,255,255,.5); font-size: .85rem; margin-top: .3rem; display: block; }
+
+/* ── VALUES ── */
+.values { background: var(–cream); }
+.values-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
+.values-list { display: flex; flex-direction: column; gap: .8rem; margin-top: 2rem; }
+.value-item {
+display: flex; align-items: center; gap: .85rem; padding: .85rem 1rem;
+border-radius: 10px; transition: background .2s; cursor: default;
+}
+.value-item:hover { background: rgba(26,127,116,.07); }
+.value-dot { width: 8px; height: 8px; background: var(–teal); border-radius: 50%; flex-shrink: 0; }
+.value-item span { font-size: .95rem; font-weight: 500; color: var(–gray3); }
+.benefits-grid { display: grid; grid-template-columns: 1fr 1fr; gap: .7rem; margin-top: 1.5rem; }
+.benefit {
+display: flex; align-items: center; gap: .6rem;
+font-size: .88rem; color: var(–gray3);
+}
+.benefit svg { width: 16px; height: 16px; flex-shrink: 0; color: var(–teal); }
+
+/* ── ROLES ── */
+.roles-section { background: var(–white); }
+.roles-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 3rem; }
+.roles-cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; }
+.role-card {
+border-radius: 16px; overflow: hidden; border: 1px solid #eef0f3;
+transition: transform .25s, box-shadow .25s; cursor: pointer;
+}
+.role-card:hover { transform: translateY(-6px); box-shadow: 0 16px 40px rgba(0,0,0,.1); }
+.role-card-img {
+height: 180px; display: flex; align-items: center; justify-content: center;
+font-size: 3rem; position: relative; overflow: hidden;
+}
+.role-card-img.c1 { background: linear-gradient(135deg, #e8f5f3, #b2dbd6); }
+.role-card-img.c2 { background: linear-gradient(135deg, #fde8e4, #f5b8ae); }
+.role-card-img.c3 { background: linear-gradient(135deg, #e8eef8, #b8c8f0); }
+.role-card-img.c4 { background: linear-gradient(135deg, #f0ede8, #d9cfc4); }
+.role-card-body { padding: 1.2rem 1.2rem 1.5rem; }
+.role-card-body h3 { font-size: 1rem; font-weight: 700; color: var(–navy); margin-bottom: .3rem; }
+.role-card-body p { font-size: .82rem; color: var(–gray2); margin-bottom: .8rem; }
+.role-tag {
+display: inline-block; background: var(–teal-lt); color: var(–teal);
+font-size: .75rem; font-weight: 600; padding: .25rem .7rem; border-radius: 50px;
+}
+
+/* ── TESTIMONIALS ── */
+.testimonials { background: var(–navy); }
+.testimonials .section-title { color: #fff; }
+.testimonials .section-eyebrow { color: #4ecdc4; }
+.testi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 3rem; }
+.testi-card {
+background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.1);
+border-radius: 16px; padding: 2rem; transition: background .2s;
+}
+.testi-card:hover { background: rgba(255,255,255,.1); }
+.testi-avatar {
+width: 52px; height: 52px; border-radius: 50%;
+background: linear-gradient(135deg, #4ecdc4, #1a7f74);
+display: flex; align-items: center; justify-content: center;
+font-size: 1.1rem; font-weight: 700; color: #fff; margin-bottom: 1rem;
+}
+.testi-name { font-weight: 700; color: #fff; font-size: .95rem; }
+.testi-role { color: rgba(255,255,255,.45); font-size: .8rem; margin-bottom: 1rem; }
+.testi-quote { color: rgba(255,255,255,.75); font-size: .92rem; line-height: 1.7; }
+.stars { color: #fbbf24; font-size: .85rem; margin-bottom: .8rem; letter-spacing: 2px; }
+
+/* ── PROCESS ── */
+.process { background: var(–cream); }
+.process-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; margin-top: 3rem; position: relative; }
+.process-steps::before {
+content: ‘’; position: absolute; top: 28px; left: calc(12.5% + 16px); right: calc(12.5% + 16px);
+height: 2px; background: var(–teal-lt);
+}
+.step { text-align: center; }
+.step-num {
+width: 56px; height: 56px; border-radius: 50%; background: var(–teal); color: #fff;
+font-size: 1.2rem; font-weight: 700; display: flex; align-items: center; justify-content: center;
+margin: 0 auto 1.2rem; position: relative; z-index: 1; box-shadow: 0 4px 16px rgba(26,127,116,.3);
+}
+.step h3 { font-size: .95rem; font-weight: 700; color: var(–navy); margin-bottom: .4rem; }
+.step p { font-size: .83rem; color: var(–gray2); line-height: 1.6; }
+
+/* ── FAQ ── */
+.faq { background: var(–white); }
+.faq-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start; }
+.faq-items { display: flex; flex-direction: column; gap: 1rem; }
+.faq-item { border: 1px solid #eef0f3; border-radius: 12px; overflow: hidden; }
+.faq-q {
+width: 100%; background: none; border: none; text-align: left; padding: 1.1rem 1.3rem;
+font-size: .95rem; font-weight: 600; color: var(–navy); cursor: pointer;
+display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+transition: background .2s;
+}
+.faq-q:hover { background: var(–gray1); }
+.faq-q svg { flex-shrink: 0; transition: transform .3s; }
+.faq-q.open svg { transform: rotate(45deg); }
+.faq-a {
+max-height: 0; overflow: hidden; transition: max-height .35s ease, padding .3s;
+font-size: .9rem; color: var(–gray3); line-height: 1.7;
+padding: 0 1.3rem;
+}
+.faq-a.open { max-height: 200px; padding: 0 1.3rem 1.2rem; }
+.faq-visual {
+background: linear-gradient(135deg, var(–teal-lt), #d4ece9);
+border-radius: 20px; padding: 3rem 2.5rem; text-align: center;
+}
+.faq-visual-icon { font-size: 4rem; margin-bottom: 1.5rem; }
+.faq-visual h3 { font-family: ‘Playfair Display’, serif; font-size: 1.4rem; color: var(–navy); margin-bottom: .8rem; }
+.faq-visual p { color: var(–gray3); font-size: .9rem; line-height: 1.7; margin-bottom: 1.5rem; }
+
+/* ── BLOG ── */
+.blog { background: var(–cream); }
+.blog-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 3rem; }
+.blog-card {
+background: var(–white); border-radius: 16px; overflow: hidden;
+border: 1px solid #eef0f3; transition: box-shadow .25s;
+}
+.blog-card:hover { box-shadow: 0 12px 36px rgba(0,0,0,.08); }
+.blog-card-img { height: 140px; display: flex; align-items: center; justify-content: center; font-size: 2.4rem; }
+.blog-card-img.b1 { background: linear-gradient(135deg, #e8f5f3, #b2dbd6); }
+.blog-card-img.b2 { background: linear-gradient(135deg, #fde8e4, #f5b8ae); }
+.blog-card-img.b3 { background: linear-gradient(135deg, #e8eef8, #b8c8f0); }
+.blog-card-body { padding: 1.3rem; }
+.blog-date { font-size: .75rem; color: var(–gray2); margin-bottom: .5rem; }
+.blog-card-body h3 { font-size: .95rem; font-weight: 700; color: var(–navy); line-height: 1.4; margin-bottom: .7rem; }
+.blog-read { color: var(–teal); font-size: .82rem; font-weight: 600; text-decoration: none; }
+.blog-read:hover { text-decoration: underline; }
+
+/* ── CTA BANNER ── */
+.cta-banner {
+background: linear-gradient(135deg, var(–teal) 0%, var(–navy) 100%);
+padding: 5rem 5vw; text-align: center;
+}
+.cta-banner h2 { font-family: ‘Playfair Display’, serif; font-size: clamp(1.8rem, 3vw, 2.6rem); color: #fff; margin-bottom: 1rem; }
+.cta-banner p { color: rgba(255,255,255,.7); font-size: 1rem; margin-bottom: 2rem; }
+
+/* ── FOOTER ── */
+footer {
+background: var(–navy); color: rgba(255,255,255,.6);
+padding: 4rem 5vw 2rem;
+}
+.footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 3rem; margin-bottom: 3rem; }
+.footer-brand p { font-size: .88rem; line-height: 1.7; margin-top: 1rem; max-width: 280px; }
+.footer-col h4 { color: #fff; font-size: .9rem; font-weight: 700; margin-bottom: 1rem; }
+.footer-col a { display: block; color: rgba(255,255,255,.55); font-size: .85rem; text-decoration: none; margin-bottom: .5rem; transition: color .2s; }
+.footer-col a:hover { color: #4ecdc4; }
+.footer-bottom { border-top: 1px solid rgba(255,255,255,.1); padding-top: 1.5rem; display: flex; justify-content: space-between; align-items: center; font-size: .8rem; }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 1024px) {
+.roles-cards { grid-template-columns: repeat(2, 1fr); }
+.testi-grid { grid-template-columns: 1fr 1fr; }
+.footer-grid { grid-template-columns: 1fr 1fr; }
+.stats-band { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 768px) {
+.hero { grid-template-columns: 1fr; text-align: center; }
+.hero-btns { justify-content: center; }
+.hero-stats { justify-content: center; }
+.hero-visual { display: none; }
+.values-grid { grid-template-columns: 1fr; }
+.process-steps { grid-template-columns: 1fr 1fr; }
+.process-steps::before { display: none; }
+.testi-grid { grid-template-columns: 1fr; }
+.blog-grid { grid-template-columns: 1fr; }
+.faq-grid { grid-template-columns: 1fr; }
+.roles-cards { grid-template-columns: 1fr; }
+.nav-links, .nav-cta { display: none; }
+.hamburger { display: flex; }
+.roles-header { flex-direction: column; align-items: flex-start; gap: 1rem; }
+.footer-grid { grid-template-columns: 1fr; }
+}
+</style>
+
+</head>
+<body>
+
+<!-- NAV -->
+
+<nav>
+  <a href="#" class="nav-logo">
+    <div class="nav-logo-icon">
+      <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14H9V8h2v8zm4 0h-2V8h2v8z"/></svg>
+    </div>
+    <span>CEOMEDIX</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#">Home</a></li>
+    <li><a href="#about">About Us</a></li>
+    <li><a href="#roles">Browse Roles</a></li>
+    <li><a href="#faq">FAQ</a></li>
+  </ul>
+  <button class="nav-cta">Search Jobs</button>
+  <div class="hamburger" onclick="this.classList.toggle('open')">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- HERO -->
+
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-eyebrow">
+      <span class="dot"></span>
+      BUILD A HEALTHIER NATION
+    </div>
+    <h1 class="hero-title">Your Career in<br><em>Healthcare</em><br>Starts Here</h1>
+    <p class="hero-sub">Discover a rewarding career building a healthier nation. We're looking for passionate people to join our growing team across 300+ locations.</p>
+    <div class="hero-btns">
+      <button class="btn-primary">Search Jobs</button>
+      <button class="btn-outline">Why Join Us?</button>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat"><strong>45K+</strong><span>Team Members</span></div>
+      <div class="hero-stat"><strong>200+</strong><span>Open Roles</span></div>
+      <div class="hero-stat"><strong>1.5M</strong><span>Lives Touched</span></div>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <div class="hero-card" style="position:relative;">
+      <div class="floating-pill">
+        <span class="icon">✅</span>
+        85% Employee Retention
+      </div>
+      <div class="hero-card-header">
+        <div class="avatar-stack">
+          <div class="avatar">DC</div>
+          <div class="avatar" style="background:linear-gradient(135deg,#f5b8ae,#e8604c)">SJ</div>
+          <div class="avatar" style="background:linear-gradient(135deg,#b8c8f0,#5b7ec4)">TW</div>
+          <div class="avatar" style="background:linear-gradient(135deg,#fde8b8,#f5a623)">KB</div>
+        </div>
+        <div class="member-label">
+          <strong>10,000+ Members</strong>
+          <span>Join our talent community</span>
+        </div>
+      </div>
+      <div class="roles-list">
+        <div class="role-chip">🏥 Clinical & Medical <span class="badge new">New</span></div>
+        <div class="role-chip">💊 Nursing & Midwifery <span class="badge">12 roles</span></div>
+        <div class="role-chip">🏃 Fitness & Wellbeing <span class="badge">8 roles</span></div>
+        <div class="role-chip">💼 Head Office & Support <span class="badge">24 roles</span></div>
+      </div>
+      <p style="color:rgba(255,255,255,.55);font-size:.8rem;margin-top:1.2rem;text-align:center;">
+        "This is more than a job. I feel supported every day." — Dr. Maria Sanchez
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- STATS BAND -->
+
+<div class="stats-band">
+  <div class="stat-item"><strong>300+</strong><span>Locations Nationwide</span></div>
+  <div class="stat-item"><strong>200+</strong><span>Open Roles Right Now</span></div>
+  <div class="stat-item"><strong>45K</strong><span>Team Members</span></div>
+  <div class="stat-item"><strong>1.5M</strong><span>Lives Touched</span></div>
+</div>
+
+<!-- VALUES / BENEFITS -->
+
+<section class="values" id="about">
+  <div class="values-grid">
+    <div>
+      <span class="section-eyebrow">Our Culture</span>
+      <h2 class="section-title">A Workplace Designed for You</h2>
+      <p class="section-sub">We believe that to give the best care, you need to be at your best. We provide state-of-the-art facilities, supportive teams, and incredible growth opportunities.</p>
+      <div class="values-list">
+        <div class="value-item"><span class="value-dot"></span><span>Putting People First</span></div>
+        <div class="value-item"><span class="value-dot"></span><span>Building Trust</span></div>
+        <div class="value-item"><span class="value-dot"></span><span>Driving Innovation</span></div>
+        <div class="value-item"><span class="value-dot"></span><span>Delivering Excellence</span></div>
+        <div class="value-item"><span class="value-dot"></span><span>Staying Curious</span></div>
+        <div class="value-item"><span class="value-dot"></span><span>Working Together</span></div>
+      </div>
+    </div>
+    <div>
+      <span class="section-eyebrow">Benefits</span>
+      <h2 class="section-title">What We Offer</h2>
+      <div class="benefits-grid">
+        <div class="benefit"><svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg> Competitive Salary</div>
+        <div class="benefit"><svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg> Pension Scheme</div>
+        <div class="benefit"><svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg> Private Medical</div>
+        <div class="benefit"><svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg> Career Development</div>
+        <div class="benefit"><svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg> Gym Discounts</div>
+        <div class="benefit"><svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg> Holiday Allowance</div>
+        <div class="benefit"><svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg> Continuous Learning</div>
+        <div class="benefit"><svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg> Flexible Working</div>
+        <div class="benefit"><svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg> Wellbeing Support</div>
+        <div class="benefit"><svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg> Nursery Support</div>
+      </div>
+      <br>
+      <button class="btn-primary" style="margin-top:.5rem">Learn About Us</button>
+    </div>
+  </div>
+</section>
+
+<!-- ROLES -->
+
+<section class="roles-section" id="roles">
+  <div class="roles-header">
+    <div>
+      <span class="section-eyebrow">Browse Roles</span>
+      <h2 class="section-title">Find Your Fit</h2>
+    </div>
+    <button class="btn-primary">View All Jobs</button>
+  </div>
+  <div class="roles-cards">
+    <div class="role-card">
+      <div class="role-card-img c1">🏥</div>
+      <div class="role-card-body">
+        <h3>Clinical & Medical</h3>
+        <p>Doctors, Surgeons, Therapists</p>
+        <span class="role-tag">View Jobs →</span>
+      </div>
+    </div>
+    <div class="role-card">
+      <div class="role-card-img c2">💉</div>
+      <div class="role-card-body">
+        <h3>Nursing & Midwifery</h3>
+        <p>Registered Nurses, Midwives, HCAs</p>
+        <span class="role-tag">View Jobs →</span>
+      </div>
+    </div>
+    <div class="role-card">
+      <div class="role-card-img c3">🏃</div>
+      <div class="role-card-body">
+        <h3>Fitness & Wellbeing</h3>
+        <p>Personal Trainers, Physios, Nutritionists</p>
+        <span class="role-tag">View Jobs →</span>
+      </div>
+    </div>
+    <div class="role-card">
+      <div class="role-card-img c4">💼</div>
+      <div class="role-card-body">
+        <h3>Head Office & Support</h3>
+        <p>IT, HR, Finance, Marketing, Admin</p>
+        <span class="role-tag">View Jobs →</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+
+<section class="testimonials">
+  <span class="section-eyebrow">Real Stories</span>
+  <h2 class="section-title">Real Colleagues, Real Stories</h2>
+  <div class="testi-grid">
+    <div class="testi-card">
+      <div class="testi-avatar">DC</div>
+      <div class="stars">★★★★★</div>
+      <div class="testi-name">David Chen</div>
+      <div class="testi-role">Senior Nurse</div>
+      <p class="testi-quote">From the moment I started, I felt part of a community. Everyone is dedicated to providing the best care, and we all support each other. It's a fantastic environment to grow in.</p>
+    </div>
+    <div class="testi-card">
+      <div class="testi-avatar" style="background:linear-gradient(135deg,#f5b8ae,#e8604c)">SJ</div>
+      <div class="stars">★★★★★</div>
+      <div class="testi-name">Sarah Jenkins</div>
+      <div class="testi-role">Physiotherapist</div>
+      <p class="testi-quote">Having access to modern equipment and clean, state-of-the-art facilities allows me to do my best work for our clients. The company really invests in the right tools.</p>
+    </div>
+    <div class="testi-card">
+      <div class="testi-avatar" style="background:linear-gradient(135deg,#b8c8f0,#5b7ec4)">TW</div>
+      <div class="stars">★★★★★</div>
+      <div class="testi-name">Tom Walker</div>
+      <div class="testi-role">IT Support</div>
+      <p class="testi-quote">Even in a non-clinical role, I feel connected to the mission. I know my work supports the front-line teams building a healthier nation. It's incredibly rewarding.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+
+<section class="process">
+  <div style="text-align:center; margin-bottom:1rem;">
+    <span class="section-eyebrow">How It Works</span>
+    <h2 class="section-title">Our Hiring Process</h2>
+    <p class="section-sub" style="margin:0 auto;">We've streamlined our application process to be simple, fair, and transparent.</p>
+  </div>
+  <div class="process-steps">
+    <div class="step">
+      <div class="step-num">1</div>
+      <h3>Find & Apply Online</h3>
+      <p>Browse our open roles and submit your application in minutes.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <h3>Initial Review</h3>
+      <p>Our talent team carefully reviews every application received.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <h3>Interview Stage</h3>
+      <p>Shortlisted candidates are invited for a friendly, structured interview.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">4</div>
+      <h3>Offer & Onboarding</h3>
+      <p>Successful candidates receive an offer and a thorough onboarding programme.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+
+<section class="faq" id="faq">
+  <div class="faq-grid">
+    <div>
+      <span class="section-eyebrow">FAQ</span>
+      <h2 class="section-title">Your Questions, Answered</h2>
+      <div class="faq-items">
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">
+            What is the application process like?
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M10 4v12M4 10h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          </button>
+          <div class="faq-a">Our process is simple: apply online, we review your application, successful candidates are invited for interview, and we make an offer and begin onboarding. We'll keep you informed at every stage.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">
+            What benefits do you offer?
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M10 4v12M4 10h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          </button>
+          <div class="faq-a">We offer a competitive package including private medical insurance, gym discounts, pension, generous annual leave, and a Health MOT. Benefits may vary slightly by role and location.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">
+            Are there career progression opportunities?
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M10 4v12M4 10h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          </button>
+          <div class="faq-a">Absolutely. We are passionate about promoting from within. We offer extensive training, specialist qualifications, and clear pathways for you to advance your career with us.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">
+            What is the company culture like?
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M10 4v12M4 10h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          </button>
+          <div class="faq-a">We pride ourselves on a supportive, collaborative, and inclusive culture. We value wellbeing and work-life balance, ensuring every team member feels valued and respected.</div>
+        </div>
+      </div>
+    </div>
+    <div class="faq-visual">
+      <div class="faq-visual-icon">💬</div>
+      <h3>Still have questions?</h3>
+      <p>Our talent team is here to help. Reach out and we'll get back to you within one working day.</p>
+      <button class="btn-primary">Contact Us</button>
+    </div>
+  </div>
+</section>
+
+<!-- BLOG -->
+
+<section class="blog">
+  <div style="display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:1rem; flex-wrap:wrap; gap:1rem;">
+    <div>
+      <span class="section-eyebrow">News & Stories</span>
+      <h2 class="section-title">Life at CEOMEDIX</h2>
+    </div>
+    <a href="#" class="blog-read" style="font-size:.9rem;">View All →</a>
+  </div>
+  <div class="blog-grid">
+    <div class="blog-card">
+      <div class="blog-card-img b1">👩‍⚕️</div>
+      <div class="blog-card-body">
+        <div class="blog-date">12 Jan 2024</div>
+        <h3>A Day in the Life of a Specialist Nurse</h3>
+        <a href="#" class="blog-read">Read More →</a>
+      </div>
+    </div>
+    <div class="blog-card">
+      <div class="blog-card-img b2">🔄</div>
+      <div class="blog-card-body">
+        <div class="blog-date">10 Jan 2024</div>
+        <h3>Why I Switched from the NHS to a Career Here</h3>
+        <a href="#" class="blog-read">Read More →</a>
+      </div>
+    </div>
+    <div class="blog-card">
+      <div class="blog-card-img b3">🎓</div>
+      <div class="blog-card-body">
+        <div class="blog-date">05 Jan 2024</div>
+        <h3>Our New Graduate Cohort: Meet the Team</h3>
+        <a href="#" class="blog-read">Read More →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BANNER -->
+
+<div class="cta-banner">
+  <h2>Ready to Build a Healthier Nation?</h2>
+  <p>Join 45,000+ dedicated professionals making a real difference every day.</p>
+  <button class="btn-primary" style="font-size:1rem; padding:.9rem 2.5rem;">Search Jobs Now</button>
+</div>
+
+<!-- FOOTER -->
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="#" class="nav-logo" style="text-decoration:none;">
+        <div class="nav-logo-icon"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14H9V8h2v8zm4 0h-2V8h2v8z"/></svg></div>
+        <span style="color:#fff">CEOMEDIX</span>
+      </a>
+      <p>We're dedicated to building a healthier nation. As a leading healthcare provider, we invest in our people, technology, and facilities to deliver outstanding care.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <a href="#">About Us</a>
+      <a href="#">Our Culture</a>
+      <a href="#">Awards</a>
+      <a href="#">News & Stories</a>
+    </div>
+    <div class="footer-col">
+      <h4>Careers</h4>
+      <a href="#">Browse All Jobs</a>
+      <a href="#">Clinical & Medical</a>
+      <a href="#">Nursing</a>
+      <a href="#">Head Office</a>
+    </div>
+    <div class="footer-col">
+      <h4>Support</h4>
+      <a href="#">Contact Us</a>
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms of Use</a>
+      <a href="#">Accessibility</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 CEOMEDIX. All rights reserved.</span>
+    <span>Building a Healthier Nation</span>
+  </div>
+</footer>
+
+<script>
+  function toggleFaq(btn) {
+    const answer = btn.nextElementSibling;
+    const isOpen = btn.classList.contains('open');
+    document.querySelectorAll('.faq-q.open').forEach(b => {
+      b.classList.remove('open');
+      b.nextElementSibling.classList.remove('open');
+    });
+    if (!isOpen) {
+      btn.classList.add('open');
+      answer.classList.add('open');
+    }
+  }
+
+  // Scroll-reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.opacity = '1';
+        e.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.role-card, .testi-card, .step, .blog-card, .value-item').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(24px)';
+    el.style.transition = 'opacity .5s ease, transform .5s ease';
+    observer.observe(el);
+  });
+</script>
+
+</body>
+</html>
